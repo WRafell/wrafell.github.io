@@ -44,7 +44,7 @@ FL typically follows an *aggregate-then-adapt* loop:
 
 ### Problem Setup
 
-Consider $K$ clients, where client $k$ holds a local dataset $\mathcal{D}_k$ of size $n_k$. The total number of samples is $n = \sum_{k=1}^K n_k$. Each client defines a local objective:
+Consider $K$ clients, where client $k$ holds a local dataset $\mathcal{D}\_k$ of size $n_k$. The total number of samples is $n = \sum\_{k=1}^K n_k$. Each client defines a local objective:
 
 $$F_k(w) = \frac{1}{n_k} \sum_{i \in \mathcal{D}_k} \ell(w; x_i, y_i)$$
 
