@@ -19,7 +19,7 @@
   --measure: 68ch;
   --wide: 1080px;
 
-  --font-body: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-body: "Kode Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --font-post: var(--font-body);
   --font-pixel: "Pixelify Sans", "Silkscreen", monospace;
   --font-label: "Silkscreen", "Pixelify Sans", monospace;
