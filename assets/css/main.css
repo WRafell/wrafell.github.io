@@ -19,7 +19,8 @@
   --measure: 80ch;
   --wide: 1080px;
 
-  --font-body: "IM Fell English", Georgia, "Times New Roman", serif;
+  --font-body: "Libre Caslon Text", Georgia, "Times New Roman", serif;
+  --font-heading: "EB Garamond", Garamond, Georgia, serif;
   --font-post: var(--font-body);
   --font-pixel: "Pixelify Sans", "Silkscreen", monospace;
   --font-label: "Silkscreen", "Pixelify Sans", monospace;
@@ -107,6 +108,13 @@ a:focus-visible { outline: 2px solid var(--teal-deep); outline-offset: 2px; }
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-soft);
+}
+
+/* headings (h1–h4) use the serif; other labels keep the pixel face */
+h2.label,
+.prose h2 {
+  font-family: var(--font-heading);
+  font-size: 1rem;
 }
 
 .prose h2 {
@@ -352,7 +360,7 @@ main {
 .prose li::marker { color: var(--teal); }
 .prose strong { font-weight: 600; }
 .prose h3, .prose h4 {
-  font-family: var(--font-body);
+  font-family: var(--font-heading);
   font-weight: 600;
   margin: 2rem 0 0.75rem;
   line-height: 1.3;
@@ -441,7 +449,7 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
 
 .name {
   margin: 0;
-  font-family: var(--font-pixel);
+  font-family: var(--font-heading);
   font-weight: 500;
   font-size: clamp(2.4rem, 6vw, 4.25rem);
   line-height: 1.02;
@@ -569,7 +577,7 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
 
 .page-title {
   margin: 0;
-  font-family: var(--font-pixel);
+  font-family: var(--font-heading);
   font-weight: 500;
   font-size: clamp(2.25rem, 5vw, 3.25rem);
   line-height: 1.05;
@@ -633,7 +641,7 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
 }
 .post-title {
   margin: 0;
-  font-family: var(--font-pixel);
+  font-family: var(--font-heading);
   font-weight: 500;
   font-size: 1.6rem;
   line-height: 1.15;
@@ -655,9 +663,9 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
   line-height: 1.75;
 }
 .post-body > h1:first-child { display: none; } /* title is already in the header */
-.post-body h1 { font-size: 1.25em; font-weight: 700; margin: 2rem 0 0.75rem; }
-.post-body h2 { font-size: 0.75rem; margin: 2.25rem 0 1rem; }
-.post-body h3, .post-body h4 { font-family: var(--font-post); }
+.post-body h1 { font-family: var(--font-heading); font-size: 1.25em; font-weight: 700; margin: 2rem 0 0.75rem; }
+.post-body h2 { font-size: 1rem; margin: 2.25rem 0 1rem; }
+.post-body h3, .post-body h4 { font-family: var(--font-heading); }
 .post-body h3 { font-size: 1.15em; margin: 1.75rem 0 0.6rem; }
 .post-body h4 { font-size: 1.05em; }
 .post-body pre { font-size: 0.8rem; }
