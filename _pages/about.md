@@ -28,7 +28,6 @@ I am a Postdoctoral Research Associate at [UNIST](https://www.unist.ac.kr/), wor
 *Mar 2018 - Feb 2020*
 - SCADA Engineer, Empresa de Transmisión Eléctrica Dominicana (ETED), Dominican Republic
 *Mar 2015 - Feb 2018*
-  - Engineer in the SCADA (Supervisory Control And Data Acquisition) department at the Centro de Control de Energía.
 {: .timeline}
 
 ## Publications
