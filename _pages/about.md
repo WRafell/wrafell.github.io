@@ -2,7 +2,11 @@
 permalink: /
 layout: about
 title: "About"
-lede: "Deep learning systems for healthcare, visual recognition, and computational imaging."
+interests:
+  - Computational Pathology
+  - Representation Learning
+  - Distributed Learning
+  - AX
 ---
 ## About
 

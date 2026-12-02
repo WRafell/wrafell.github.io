@@ -11,7 +11,9 @@ body_class: is-about
   <div class="hero-text">
     <p class="kicker">{{ site.author.role }} &middot; {{ site.author.affiliation }}</p>
     <h1 class="name">{{ site.author.name }}</h1>
-    <p class="lede">{{ page.lede }}</p>
+    {% if page.interests %}
+    <ul class="tags interests">{% for t in page.interests %}<li>{{ t }}</li>{% endfor %}</ul>
+    {% endif %}
     <ul class="link-row">
       {% for link in site.author.links %}
       <li><a class="pixel-btn" href="{{ link.url | relative_url }}">{{ link.label }}</a></li>
