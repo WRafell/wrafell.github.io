@@ -58,7 +58,7 @@ body {
   background-image: var(--texture);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 1.125rem;
+  font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
@@ -570,10 +570,10 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
   box-shadow: 0 0 0 2rem var(--paper);
 }
 
-.writing { max-width: 54rem; font-family: var(--font-post); font-size: 1.125rem; }
+.writing { max-width: 54rem; font-family: var(--font-post); font-size: 1rem; }
 .writing-header { padding: 0.5rem 0 0.5rem; }
 .writing .page-title { font-size: 1.75rem; }
-.writing .lede { max-width: none; font-size: 1.1875rem; margin-top: 0.75rem; }
+.writing .lede { max-width: none; font-size: 1.0625rem; margin-top: 0.75rem; }
 
 .page-title {
   margin: 0;
@@ -650,7 +650,7 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
 .post-dek {
   margin: 0.75rem 0 1rem;
   font-family: var(--font-post);
-  font-size: 1.1875rem;
+  font-size: 1.0625rem;
   font-style: italic;
   line-height: 1.6;
   color: var(--ink-soft);
@@ -659,7 +659,7 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
 .post-body {
   max-width: none;
   font-family: var(--font-post);
-  font-size: 1.125rem;
+  font-size: 1rem;
   line-height: 1.75;
 }
 .post-body > h1:first-child { display: none; } /* title is already in the header */
