@@ -110,7 +110,7 @@ a:focus-visible { outline: 2px solid var(--teal-deep); outline-offset: 2px; }
   color: var(--ink-soft);
 }
 
-/* headings (h1–h4) use the serif; other labels keep the pixel face */
+/* section headings use the serif; titles, wordmark and labels keep the pixel faces */
 h2.label,
 .prose h2 {
   font-family: var(--font-heading);
@@ -449,7 +449,7 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
 
 .name {
   margin: 0;
-  font-family: var(--font-heading);
+  font-family: var(--font-pixel);
   font-weight: 500;
   font-size: clamp(2.4rem, 6vw, 4.25rem);
   line-height: 1.02;
@@ -577,7 +577,7 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
 
 .page-title {
   margin: 0;
-  font-family: var(--font-heading);
+  font-family: var(--font-pixel);
   font-weight: 500;
   font-size: clamp(2.25rem, 5vw, 3.25rem);
   line-height: 1.05;
@@ -641,7 +641,7 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
 }
 .post-title {
   margin: 0;
-  font-family: var(--font-heading);
+  font-family: var(--font-pixel);
   font-weight: 500;
   font-size: 1.6rem;
   line-height: 1.15;
