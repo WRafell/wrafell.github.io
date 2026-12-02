@@ -578,13 +578,6 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
 
 /* ---------- writing index ---------- */
 
-/* solid paper behind writing text so the texture stays in the margins;
-   the spread shadow widens the panel without changing the text column */
-.writing, .post {
-  background-color: var(--paper);
-  box-shadow: 0 0 0 2rem var(--paper);
-}
-
 .writing { max-width: 60rem; font-family: var(--font-post); font-size: 1.0625rem; }
 .writing-header { padding: 0.5rem 0 0.5rem; }
 .writing .page-title { font-size: 1.75rem; }
