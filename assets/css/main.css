@@ -575,7 +575,7 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
 .writing { max-width: 60rem; font-family: var(--font-post); font-size: 1.0625rem; }
 .writing-header { padding: 0.5rem 0 0.5rem; }
 .writing .page-title { font-size: 1.75rem; }
-.writing .lede { max-width: none; font-size: 1.125rem; margin-top: 0.75rem; }
+.writing .lede { max-width: none; font-style: normal; font-size: 1.125rem; margin-top: 0.75rem; }
 
 .page-title {
   margin: 0;
@@ -613,19 +613,9 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
 .post-link:hover { color: var(--teal-deep); background: none; text-decoration: underline dotted 2px; }
 .post-list p { margin: 0.3rem 0 0.6rem; color: var(--ink-soft); line-height: 1.65; }
 
-.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
-.tags li {
-  padding: 0.15rem 0.45rem;
-  font-family: var(--font-label);
-  font-size: 0.625rem;
-  color: var(--teal-deep);
-  background: var(--teal-wash);
-  opacity: 0.85;
-}
-
 /* ---------- single post ---------- */
 
-.post { max-width: 58rem; margin: 0; font-family: var(--font-post); }
+.post { max-width: 75ch; margin: 0; font-family: var(--font-post); }
 .post-header { padding: 0.5rem 0 0.75rem; }
 .back {
   font-family: var(--font-label);
@@ -653,7 +643,6 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
   margin: 0.75rem 0 1rem;
   font-family: var(--font-post);
   font-size: 1.125rem;
-  font-style: italic;
   line-height: 1.6;
   color: var(--ink-soft);
 }
@@ -662,14 +651,25 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
   max-width: none;
   font-family: var(--font-post);
   font-size: 1.0625rem;
-  line-height: 1.75;
+  line-height: 1.65;
 }
+.post-body p, .post-body ul, .post-body ol { margin: 0 0 1.2em; }
 .post-body > h1:first-child { display: none; } /* title is already in the header */
-.post-body h1 { font-family: var(--font-heading); font-size: 1.25em; font-weight: 700; margin: 2rem 0 0.75rem; }
-.post-body h2 { font-size: 1rem; margin: 2.25rem 0 1rem; }
+.post-body h1 { font-family: var(--font-heading); font-size: 1.25em; font-weight: 700; margin: 2.5rem 0 0.75rem; }
+.post-body h2 { font-size: 1rem; margin: 2.5rem 0 1rem; }
 .post-body h3, .post-body h4 { font-family: var(--font-heading); }
 .post-body h3 { font-size: 1.15em; margin: 1.75rem 0 0.6rem; }
-.post-body h4 { font-size: 1.05em; }
+.post-body h4 { font-size: 1.05em; font-style: normal; }
+/* emphasis in posts is a highlighter mark, not italic */
+.post-body em, .post-body i {
+  font-style: normal;
+  background-image: linear-gradient(var(--teal-wash), var(--teal-wash));
+  background-size: 100% 0.6em;
+  background-position: 0 90%;
+  background-repeat: no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 .post-body pre { font-size: 0.8rem; }
 .post-body strong, .post-body b { font-weight: 700; }
 .post-body h2::after { content: none; }

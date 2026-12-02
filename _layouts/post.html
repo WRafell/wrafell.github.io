@@ -15,9 +15,6 @@ body_class: is-post
     {% if page.excerpt %}
     <p class="post-dek">{{ page.excerpt | strip_html }}</p>
     {% endif %}
-    {% if page.tags.size > 0 %}
-    <ul class="tags">{% for tag in page.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
-    {% endif %}
   </header>
 
   <div class="prose post-body">
