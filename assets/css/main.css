@@ -16,7 +16,7 @@
   --teal-wash: #C4D2CA;
 
   --px: 4px; /* one "pixel" of the pixel-art grid */
-  --measure: 68ch;
+  --measure: 80ch;
   --wide: 1080px;
 
   --font-body: "IM Fell English", Georgia, "Times New Roman", serif;
@@ -57,7 +57,7 @@ body {
   background-image: var(--texture);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 0.9375rem;
+  font-size: 1.125rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
@@ -357,8 +357,8 @@ main {
   margin: 2rem 0 0.75rem;
   line-height: 1.3;
 }
-.prose h3 { font-size: 1.05rem; }
-.prose h4 { font-size: 0.975rem; font-style: italic; font-weight: 500; }
+.prose h3 { font-size: 1.15em; }
+.prose h4 { font-size: 1.05em; font-style: italic; font-weight: 500; }
 
 .prose hr {
   border: 0;
@@ -562,10 +562,10 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
   box-shadow: 0 0 0 2rem var(--paper);
 }
 
-.writing { max-width: 46rem; font-family: var(--font-post); font-size: 0.875rem; }
+.writing { max-width: 54rem; font-family: var(--font-post); font-size: 1.125rem; }
 .writing-header { padding: 0.5rem 0 0.5rem; }
 .writing .page-title { font-size: 1.75rem; }
-.writing .lede { max-width: none; font-size: 0.95rem; margin-top: 0.75rem; }
+.writing .lede { max-width: none; font-size: 1.1875rem; margin-top: 0.75rem; }
 
 .page-title {
   margin: 0;
@@ -615,7 +615,7 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
 
 /* ---------- single post ---------- */
 
-.post { max-width: 44rem; margin: 0; font-family: var(--font-post); }
+.post { max-width: 52rem; margin: 0; font-family: var(--font-post); }
 .post-header { padding: 0.5rem 0 0.75rem; }
 .back {
   font-family: var(--font-label);
@@ -642,7 +642,7 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
 .post-dek {
   margin: 0.75rem 0 1rem;
   font-family: var(--font-post);
-  font-size: 0.9375rem;
+  font-size: 1.1875rem;
   font-style: italic;
   line-height: 1.6;
   color: var(--ink-soft);
@@ -651,15 +651,15 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
 .post-body {
   max-width: none;
   font-family: var(--font-post);
-  font-size: 0.875rem;
+  font-size: 1.125rem;
   line-height: 1.75;
 }
 .post-body > h1:first-child { display: none; } /* title is already in the header */
-.post-body h1 { font-size: 1.1rem; font-weight: 700; margin: 2rem 0 0.75rem; }
+.post-body h1 { font-size: 1.25em; font-weight: 700; margin: 2rem 0 0.75rem; }
 .post-body h2 { font-size: 0.75rem; margin: 2.25rem 0 1rem; }
 .post-body h3, .post-body h4 { font-family: var(--font-post); }
-.post-body h3 { font-size: 1rem; margin: 1.75rem 0 0.6rem; }
-.post-body h4 { font-size: 0.925rem; }
+.post-body h3 { font-size: 1.15em; margin: 1.75rem 0 0.6rem; }
+.post-body h4 { font-size: 1.05em; }
 .post-body pre { font-size: 0.8rem; }
 .post-body strong, .post-body b { font-weight: 700; }
 .post-body h2::after { content: none; }
