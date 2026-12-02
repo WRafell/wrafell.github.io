@@ -5,10 +5,10 @@
    ============================================================ */
 
 :root {
-  --paper: #FDFCFA;
-  --paper-deep: #F3EFE9;
-  --ink: #4B2533;
-  --ink-soft: #6E4656;
+  --paper: #F2E8D5;
+  --paper-deep: #E8DCC4;
+  --ink: #383229;
+  --ink-soft: #5E5547;
   --mauve: #A3828F;
   --mauve-pale: #DDCBC9;
   --teal: #6E9693;
@@ -19,23 +19,23 @@
   --measure: 68ch;
   --wide: 1080px;
 
-  --font-body: "Kode Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-body: "Crimson Text", Georgia, "Times New Roman", serif;
   --font-post: var(--font-body);
   --font-pixel: "Pixelify Sans", "Silkscreen", monospace;
   --font-label: "Silkscreen", "Pixelify Sans", monospace;
-  --font-mono: var(--font-body);
+  --font-mono: "Kode Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   /* paper texture: lit tooth and fibres (_tools/make_paper.py) */
   --texture: url("/assets/images/paper-light.png");
 }
 
-/* Dark mode: near-black brown paper, ivory ink; teal is lifted so it stays legible */
+/* Dark mode: paper and ink swapped (#383229 paper, #F2E8D5 ink); teal is lifted so it stays legible */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #1C1513;
-  --paper-deep: #2A201D;
-  --ink: #F3EBDD;
-  --ink-soft: #DCCBC0;
+  --paper: #383229;
+  --paper-deep: #453E34;
+  --ink: #F2E8D5;
+  --ink-soft: #D9CEB9;
   --mauve: #B795A2;
   --mauve-pale: #4A3036;
   --teal: #7FA8A4;
