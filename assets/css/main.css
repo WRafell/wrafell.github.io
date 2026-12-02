@@ -19,7 +19,7 @@
   --measure: 68ch;
   --wide: 1080px;
 
-  --font-body: "Crimson Text", Georgia, "Times New Roman", serif;
+  --font-body: "IM Fell English", Georgia, "Times New Roman", serif;
   --font-post: var(--font-body);
   --font-pixel: "Pixelify Sans", "Silkscreen", monospace;
   --font-label: "Silkscreen", "Pixelify Sans", monospace;
@@ -562,7 +562,7 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
   box-shadow: 0 0 0 2rem var(--paper);
 }
 
-.writing { max-width: 40rem; font-family: var(--font-post); font-size: 0.875rem; }
+.writing { max-width: 46rem; font-family: var(--font-post); font-size: 0.875rem; }
 .writing-header { padding: 0.5rem 0 0.5rem; }
 .writing .page-title { font-size: 1.75rem; }
 .writing .lede { max-width: none; font-size: 0.95rem; margin-top: 0.75rem; }
@@ -615,7 +615,7 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
 
 /* ---------- single post ---------- */
 
-.post { max-width: 36rem; margin: 0; font-family: var(--font-post); }
+.post { max-width: 44rem; margin: 0; font-family: var(--font-post); }
 .post-header { padding: 0.5rem 0 0.75rem; }
 .back {
   font-family: var(--font-label);
