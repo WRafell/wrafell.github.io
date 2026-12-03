@@ -15,8 +15,6 @@ I am a Postdoctoral Research Associate at [UNIST](https://www.unist.ac.kr/), wor
 
 My research focuses on how learning systems acquire, organize, and transfer knowledge. I am particularly interested in representation learning, learning dynamics, and the interplay between data structure and learning mechanisms. My work spans computational pathology, self-supervised learning, and federated learning, with emerging interests in geometric representations and computational biology.
 
-{% include meadow.html %}
-
 ## Education
 
 - Ph.D., Graduate School of Data Science, KAIST, South Korea
@@ -40,6 +38,8 @@ My research focuses on how learning systems acquire, organize, and transfer know
 {: .timeline}
 
 ## Publications
+
+{% include meadow.html %}
 
 - **Quinones Robles, W.R.**, Noree, S., Ko, Y.S. and Yi, M.Y., 2026. Fractal-based artificial class activation maps for data augmentation in whole-slide image analysis. Scientific Reports.
 
