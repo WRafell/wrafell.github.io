@@ -3,14 +3,17 @@ permalink: /
 layout: about
 title: "About"
 interests:
-  - Computational Pathology
   - Representation Learning
-  - Distributed Learning
+  - Learning Dynamics
+  - Computational Pathology
+  - Federated Learning
   - AX
 ---
 ## About
 
-I am a Postdoctoral Research Associate at [UNIST](https://www.unist.ac.kr/), working with [Jaejun Yoo](https://sites.google.com/view/jaejunyoo/home) in the [Lab of Advanced Imaging Technology (LAIT)](https://sites.google.com/view/jaejunyoo/home). I received my Ph.D. from the [Graduate School of Data Science](https://gsds.kaist.ac.kr/) at [KAIST](https://www.kaist.ac.kr/en/), where I was advised by [Mun Yong Yi](http://kirc.kaist.ac.kr/people_director.html) as part of [KIRC](http://kirc.kaist.ac.kr/). My research interests are in developing and applying deep learning-based systems to assist and improve the fields of healthcare, visual recognition, and computational imaging.
+I am a Postdoctoral Research Associate at [UNIST](https://www.unist.ac.kr/), working with [Jaejun Yoo](https://sites.google.com/view/jaejunyoo/home) at the [Lab of Advanced Imaging Technology (LAIT)](https://sites.google.com/view/jaejunyoo/home). I received my Ph.D. in [Data Science](https://gsds.kaist.ac.kr/) from [KAIST](https://www.kaist.ac.kr/en/), where I was advised by [Mun Yong Yi](http://kirc.kaist.ac.kr/people_director.html) as part of [KIRC](http://kirc.kaist.ac.kr/).
+
+My research focuses on how learning systems acquire, organize, and transfer knowledge. I am particularly interested in representation learning, learning dynamics, and the interplay between data structure and learning mechanisms. My work spans computational pathology, self-supervised learning, and federated learning, with emerging interests in geometric representations and computational biology.
 
 ## Education
 
