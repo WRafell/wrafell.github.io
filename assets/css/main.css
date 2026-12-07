@@ -11,6 +11,7 @@
   --ink-soft: #5E5547;
   --mauve: #A3828F;
   --mauve-pale: #DDCBC9;
+  --mauve-deep: #7A5966;
   --teal: #6E9693;
   --teal-deep: #3C6465;
   --teal-wash: #C4D2CA;
@@ -40,6 +41,7 @@
   --ink-soft: #D9CEB9;
   --mauve: #B795A2;
   --mauve-pale: #4A3036;
+  --mauve-deep: #D4B5C0;
   --teal: #7FA8A4;
   --teal-deep: #A9CBC6;
   --teal-wash: #2F4847;
@@ -544,27 +546,32 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
   color: var(--ink-soft);
 }
 
-/* Publications: pixel counters, own name highlighted */
-.pubs { list-style: none; padding: 0 !important; counter-reset: pub; }
+/* Publications: venue tags coloured like the meadow flowers (teal journal, mauve conference, dashed preprint) */
+.pubs { list-style: none; padding: 0 !important; }
 .pubs > li {
-  position: relative;
-  counter-increment: pub;
   margin-bottom: 1.15rem;
-  padding-left: 3rem;
   font-size: 0.9rem;
   line-height: 1.5;
   color: var(--ink-soft);
 }
-.pubs > li::before {
-  content: counter(pub, decimal-leading-zero);
-  position: absolute;
-  left: 0;
-  top: 0.2em;
-  padding: 0.1rem 0.3rem;
+.pubs > li[data-venue]::before {
+  content: attr(data-venue);
+  display: block;
+  width: fit-content;
+  margin-bottom: 0.3rem;
+  padding: 0.1rem 0.35rem;
   font-family: var(--font-label);
   font-size: 0.6875rem;
+  letter-spacing: 0.04em;
   color: var(--paper);
-  background: var(--teal);
+  background: var(--teal-deep);
+}
+.pubs > li.conf::before { background: var(--mauve-deep); }
+.pubs > li.pre::before {
+  color: var(--ink-soft);
+  background: none;
+  outline: 1px dashed var(--ink-soft);
+  outline-offset: -1px;
 }
 .pubs > li p { margin: 0; }
 .pubs strong {
