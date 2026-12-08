@@ -555,7 +555,7 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
   color: var(--ink-soft);
 }
 .pubs > li[data-venue]::before {
-  content: "[" attr(data-venue) "]";
+  content: attr(data-venue);
   display: inline;
   margin-right: 0.4em;
   padding: 0.1rem 0.35rem;
