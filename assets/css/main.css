@@ -555,10 +555,9 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
   color: var(--ink-soft);
 }
 .pubs > li[data-venue]::before {
-  content: attr(data-venue);
-  display: block;
-  width: fit-content;
-  margin-bottom: 0.3rem;
+  content: "[" attr(data-venue) "]";
+  display: inline;
+  margin-right: 0.4em;
   padding: 0.1rem 0.35rem;
   font-family: var(--font-label);
   font-size: 0.6875rem;
@@ -573,7 +572,7 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
   outline: 1px dashed var(--ink-soft);
   outline-offset: -1px;
 }
-.pubs > li p { margin: 0; }
+.pubs > li p { display: inline; margin: 0; }
 .pubs strong {
   color: var(--ink);
   font-weight: 600;
