@@ -1,0 +1,24 @@
+en:
+  role: Postdoctoral Research Associate
+  portrait_alt: Pixel-dithered cyanotype portrait
+  portrait_caption: "fig. 1 — portrait, 96×96"
+  fern_alt: Pixel cyanotype photogram of a Barnsley fern
+  fern_caption: "fig. 2 — Barnsley fern, IFS"
+  latest: Latest writing
+  all_writing: All writing
+  email: Email
+  meadow_label: "Publications drawn as a meadow: one flower per paper, planted in its year"
+  meadow_note: hover or tap a flower
+  meadow_key: "fig. 3 — a meadow of papers. Each flower is a publication, planted in its year: six petals for a journal, five for a conference, a closed bud for a preprint. An ink heart marks first authorship. The roots below are the years of training it grew from."
+es:
+  role: Investigador posdoctoral
+  portrait_alt: Retrato en cianotipo pixelado
+  portrait_caption: "fig. 1 — retrato, 96×96"
+  fern_alt: Fotograma en cianotipo pixelado de un helecho de Barnsley
+  fern_caption: "fig. 2 — helecho de Barnsley, IFS"
+  latest: Últimos escritos (en inglés)
+  all_writing: Todos los escritos (en inglés)
+  email: Correo
+  meadow_label: "Publicaciones dibujadas como un prado: una flor por artículo, plantada en su año"
+  meadow_note: pasa el cursor o toca una flor
+  meadow_key: "fig. 3 — un prado de artículos. Cada flor es una publicación, plantada en su año: seis pétalos para una revista, cinco para una conferencia y un capullo cerrado para una prepublicación. Un corazón de tinta indica la primera autoría. Las raíces representan los años de formación de los que surgió."

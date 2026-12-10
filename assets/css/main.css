@@ -788,3 +788,19 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
   * { transition: none !important; }
   .meadow * { animation: none !important; }
 }
+
+/* Home-page language links work without JavaScript. */
+.language-switch {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 1rem;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  white-space: nowrap;
+}
+.language-switch a { color: var(--ink-soft); text-decoration: none; }
+.language-switch a[aria-current="page"] { color: var(--teal-deep); text-decoration: underline; text-underline-offset: 0.25em; }
+.language-switch a:hover { color: var(--ink); }
+.language-switch a:focus-visible { outline: 2px solid var(--teal-deep); outline-offset: 3px; }

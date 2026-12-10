@@ -1,18 +1,22 @@
 <!doctype html>
-<html lang="{{ site.lang | default: 'en' }}">
+<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {% if page.url == "/" %}
+  {% if page.layout == "about" %}
   <title>{{ site.title }}</title>
   {% else %}
   <title>{{ page.title }} · {{ site.title }}</title>
   {% endif %}
-  <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 }}">
+  <meta name="description" content="{{ page.description | default: page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 }}">
+  {% if page.layout == "about" %}
+  <link rel="alternate" hreflang="en" href="{{ '/' | absolute_url }}">
+  <link rel="alternate" hreflang="es" href="{{ '/es/' | absolute_url }}">
+  {% endif %}
   <link rel="canonical" href="{{ page.url | absolute_url }}">
 
-  {% capture share_title %}{% if page.url == "/" %}{{ site.title }}{% else %}{{ page.title }} · {{ site.title }}{% endif %}{% endcapture %}
-  {% capture share_desc %}{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 200 }}{% endcapture %}
+  {% capture share_title %}{% if page.layout == "about" %}{{ site.title }}{% else %}{{ page.title }} · {{ site.title }}{% endif %}{% endcapture %}
+  {% capture share_desc %}{{ page.description | default: page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 200 }}{% endcapture %}
   <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
   <meta property="og:site_name" content="{{ site.title }}">
   <meta property="og:title" content="{{ share_title | strip }}">
@@ -49,7 +53,7 @@
 </head>
 
 <body class="{{ page.body_class | default: layout.body_class }}">
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main">{% if page.lang == "es" %}Saltar al contenido{% else %}Skip to content{% endif %}</a>
 
   <header class="site-header">
     <a class="wordmark" href="{{ '/' | relative_url }}">
@@ -57,16 +61,16 @@
       <span>{{ site.short_title }}</span>
     </a>
     <div class="header-tools">
-      <nav class="site-nav" id="site-nav" aria-label="Main">
+      <nav class="site-nav" id="site-nav" aria-label="{% if page.lang == "es" %}Principal{% else %}Main{% endif %}">
         {% for link in site.data.navigation.main %}
           {% assign is_current = false %}
-          {% if link.url == "/" and page.url == "/" %}{% assign is_current = true %}{% endif %}
+          {% if link.url == "/" and page.layout == "about" %}{% assign is_current = true %}{% endif %}
           {% if link.url != "/" and page.url contains link.url %}{% assign is_current = true %}{% endif %}
           {% if link.url == "/writing/" and page.layout == "post" %}{% assign is_current = true %}{% endif %}
-          <a href="{{ link.url | relative_url }}"{% if is_current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+          <a href="{% if link.url == "/" and page.lang == "es" %}{{ "/es/" | relative_url }}{% else %}{{ link.url | relative_url }}{% endif %}"{% if is_current %} aria-current="page"{% endif %}>{% if page.lang == "es" %}{% if link.url == "/" %}Acerca de mí{% else %}Escritos (en inglés){% endif %}{% else %}{{ link.title }}{% endif %}</a>
         {% endfor %}
       </nav>
-      <button class="theme-toggle icon-btn" type="button" aria-label="Dark mode" aria-pressed="false">
+      <button class="theme-toggle icon-btn" type="button" aria-label="{% if page.lang == "es" %}Modo oscuro{% else %}Dark mode{% endif %}" aria-pressed="false">
         <svg class="icon-moon" viewBox="-1.5 0 9 9" aria-hidden="true"><path fill="currentColor" d="M2 0h4v1h-4zM1 1h3v1h-3zM0 2h3v1h-3zM0 3h3v1h-3zM0 4h3v1h-3zM0 5h3v1h-3zM0 6h3v1h-3zM1 7h3v1h-3zM2 8h4v1h-4z"/></svg>
         <svg class="icon-sun" viewBox="0 0 9 9" aria-hidden="true"><path fill="currentColor" d="M4 0h1v1h-1zM1 1h1v1h-1zM7 1h1v1h-1zM3 2h3v1h-3zM2 3h5v1h-5zM0 4h1v1h-1zM2 4h5v1h-5zM8 4h1v1h-1zM2 5h5v1h-5zM3 6h3v1h-3zM1 7h1v1h-1zM7 7h1v1h-1zM4 8h1v1h-1z"/></svg>
       </button>
