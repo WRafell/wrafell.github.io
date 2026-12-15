@@ -627,64 +627,62 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
 
 /* ---------- single post ---------- */
 
-.post { max-width: 75ch; margin: 0; font-family: var(--font-post); }
-.post-header { padding: 0.5rem 0 0.75rem; }
+.post {
+  max-width: 65ch;
+  margin-inline: auto;
+  font-family: var(--font-post);
+  font-size: clamp(1.125rem, 1.0625rem + 0.2vw, 1.1875rem);
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.post-header { padding: 0.5rem 0 1.5rem; }
 .back {
-  font-family: var(--font-label);
-  font-size: 0.6875rem;
+  font-size: 0.875rem;
   text-decoration: none;
   color: var(--ink-soft);
 }
 .meta {
   display: flex;
-  gap: 1rem;
-  margin: 1.5rem 0 0.6rem;
-  font-family: var(--font-label);
-  font-size: 0.625rem;
-  color: var(--teal-deep);
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 1.5rem 0 0.75rem;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
 }
 .post-title {
   margin: 0;
-  font-family: var(--font-pixel);
-  font-weight: 500;
-  font-size: 1.6rem;
-  line-height: 1.15;
-  text-shadow: calc(var(--px) * 0.75) calc(var(--px) * 0.75) 0 var(--mauve-pale);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(2rem, 1.5rem + 2.5vw, 3rem);
+  line-height: 1.1;
+  text-wrap: balance;
 }
 .post-dek {
-  margin: 0.75rem 0 1rem;
-  font-family: var(--font-post);
-  font-size: 1.125rem;
+  margin: 1rem 0 0;
+  font-size: 1.08em;
   line-height: 1.6;
   color: var(--ink-soft);
 }
 
-.post-body {
-  max-width: none;
-  font-family: var(--font-post);
-  font-size: 1.0625rem;
-  line-height: 1.65;
-}
-.post-body p, .post-body ul, .post-body ol { margin: 0 0 1.2em; }
+.post-body { max-width: none; }
+.post-body p, .post-body ul, .post-body ol { margin: 0 0 1.25em; }
+.post-body li { margin-bottom: 0.5em; }
 .post-body > h1:first-child { display: none; } /* title is already in the header */
-.post-body h1 { font-family: var(--font-heading); font-size: 1.25em; font-weight: 700; margin: 2.5rem 0 0.75rem; }
-.post-body h2 { font-size: 1rem; margin: 2.5rem 0 1rem; }
-.post-body h3, .post-body h4 { font-family: var(--font-heading); }
-.post-body h3 { font-size: 1.15em; margin: 1.75rem 0 0.6rem; }
-.post-body h4 { font-size: 1.05em; font-style: normal; }
-/* emphasis in posts is a highlighter mark, not italic */
-.post-body em, .post-body i {
+.post-body h1, .post-body h2, .post-body h3, .post-body h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
   font-style: normal;
-  background-image: linear-gradient(var(--teal-wash), var(--teal-wash));
-  background-size: 100% 0.6em;
-  background-position: 0 90%;
-  background-repeat: no-repeat;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  line-height: 1.25;
+  color: var(--ink);
 }
-.post-body pre { font-size: 0.8rem; }
+.post-body h1, .post-body h2 { font-size: 1.6em; margin: 2.75rem 0 0.75rem; }
+.post-body h2 { display: block; letter-spacing: normal; text-transform: none; }
+.post-body > h2:first-child, .post-body > h1:first-child + h2 { margin-top: 0; }
+.post-body h2::before, .post-body h2::after { content: none; }
+.post-body h3 { font-size: 1.3em; margin: 2rem 0 0.65rem; }
+.post-body h4 { font-size: 1.15em; margin: 1.5rem 0 0.5rem; }
+.post-body pre { font-size: 0.9em; }
 .post-body strong, .post-body b { font-weight: 700; }
-.post-body h2::after { content: none; }
 .post-body hr { background: none; } /* keeps the section gap, drops the line */
 
 .post-footer { margin-top: 3.5rem; }
