@@ -5,7 +5,7 @@
    ============================================================ */
 
 :root {
-  --paper: #F2E8D5;
+  --paper: #FFFFF5;
   --paper-deep: #E8DCC4;
   --ink: #383229;
   --ink-soft: #5E5547;
@@ -29,10 +29,10 @@
 
   /* paper texture: lit tooth and fibres (_tools/make_paper.py) */
   --texture: url("/assets/images/paper-light.png");
-  --texture-veil: rgb(242 232 213 / 0.45); /* paper laid over the texture to soften it */
+  --texture-veil: rgb(255 255 245 / 0.45); /* paper laid over the texture to soften it */
 }
 
-/* Dark mode: paper and ink swapped (#383229 paper, #F2E8D5 ink); teal is lifted so it stays legible */
+/* Dark mode: #383229 paper, #F2E8D5 ink; teal is lifted so it stays legible */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --paper: #383229;
