@@ -4,12 +4,6 @@ layout: about
 title: "Acerca de mí"
 lang: es
 description: "Página académica de Willmer R. Quiñones R., investigador en inteligencia artificial e investigador posdoctoral en LAIT, UNIST."
-interests:
-  - Aprendizaje de representaciones
-  - Dinámica del aprendizaje
-  - Patología computacional
-  - Aprendizaje federado
-  - AX
 ---
 ## Acerca de mí
 

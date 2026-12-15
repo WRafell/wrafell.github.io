@@ -445,7 +445,7 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
 .kicker {
   margin: 0 0 0.9rem;
   font-family: var(--font-label);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--teal-deep);
@@ -463,19 +463,6 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
   text-shadow: calc(var(--px) * 0.75) calc(var(--px) * 0.75) 0 var(--mauve-pale);
 }
 
-/* research-interest tags under the name (same chips the posts used to carry) */
-.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
-.tags li {
-  padding: 0.15rem 0.45rem;
-  font-family: var(--font-label);
-  font-size: 0.625rem;
-  color: var(--teal-deep);
-  background: var(--teal-wash);
-  opacity: 0.85;
-}
-.interests { max-width: 34rem; margin: 1.25rem 0 1.75rem; gap: 0.5rem; }
-.interests li { font-size: 0.75rem; padding: 0.2rem 0.55rem; }
-
 .lede {
   max-width: 34ch;
   margin: 1.25rem 0 1.75rem;
@@ -489,7 +476,7 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
-  margin: 0;
+  margin: 1.5rem 0 0;
   padding: 0;
   list-style: none;
 }
@@ -499,6 +486,7 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
   grid-template-columns: minmax(0, 1fr) 240px;
   gap: 4.5rem;
   align-items: start;
+  font-size: clamp(1.125rem, 1.0625rem + 0.25vw, 1.25rem);
 }
 .about-body .prose h2:first-child { margin-top: 0; }
 
@@ -515,7 +503,7 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
   display: block;
   margin-top: 0.25rem;
   font-family: var(--font-label);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   color: var(--mauve);
 }
 .more { color: var(--teal-deep); text-decoration: none; }
@@ -535,7 +523,7 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
   width: 9.5rem;
   font-family: var(--font-label);
   font-style: normal;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.02em;
   color: var(--teal-deep);
 }
@@ -550,7 +538,7 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
 .pubs { list-style: none; padding: 0 !important; }
 .pubs > li {
   margin-bottom: 1.15rem;
-  font-size: 0.9rem;
+  font-size: 0.925em;
   line-height: 1.5;
   color: var(--ink-soft);
 }
@@ -796,7 +784,7 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
   align-items: center;
   gap: 0.4rem;
   font-family: var(--font-label);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   white-space: nowrap;
 }
 .language-switch a { color: var(--ink-soft); text-decoration: none; }

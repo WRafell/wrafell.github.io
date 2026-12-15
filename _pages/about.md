@@ -2,12 +2,6 @@
 permalink: /
 layout: about
 title: "About"
-interests:
-  - Representation Learning
-  - Learning Dynamics
-  - Computational Pathology
-  - Federated Learning
-  - AX
 ---
 ## About
 
