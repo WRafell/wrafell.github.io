@@ -573,6 +573,7 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
   outline-offset: -1px;
 }
 .pubs > li p { display: inline; margin: 0; }
+.pubs .pub-title { color: var(--teal-deep); }
 .pubs strong {
   color: var(--ink);
   font-weight: 600;
