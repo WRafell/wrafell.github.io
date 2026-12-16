@@ -20,8 +20,8 @@
   --measure: 90ch;
   --wide: 1220px;
 
-  /* Prata ships one style (regular 400): headings stay at 400, bold and italic are synthesized */
-  --font-body: "Prata", Georgia, "Times New Roman", serif;
+  /* GFS Didot ships one style (regular 400): headings stay at 400, bold and italic are synthesized */
+  --font-body: "GFS Didot", Georgia, "Times New Roman", serif;
   --font-heading: var(--font-body);
   --font-post: var(--font-body);
   --font-pixel: "Pixelify Sans", "Silkscreen", monospace;
@@ -648,9 +648,8 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
   margin: 0;
   font-family: var(--font-heading);
   font-weight: 400;
-  font-size: clamp(2rem, 1.5rem + 2.5vw, 3rem);
-  line-height: 1.1;
-  text-wrap: balance;
+  font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem); /* keeps current titles on one line on desktop */
+  line-height: 1.15;
 }
 .post-dek {
   margin: 1rem 0 0;
