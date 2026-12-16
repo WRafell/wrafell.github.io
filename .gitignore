@@ -30,5 +30,6 @@ _site
 
 # Privacy
 local/
+docs/
 .claude
 CLAUDE.md
