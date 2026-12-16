@@ -7,3 +7,5 @@
 [20261215-17:10:35] - **Light background updated.** Set the light paper color and texture tint to #FFFFF5 in assets/css/main.css. Verified the body uses the shared paper color, the shared layout loads the stylesheet, the dark theme declarations are unchanged, and git diff --check passed. A local Jekyll build was blocked by missing bundle dependencies.
 
 [20261215-17:14:20] - **Article typography updated.** In assets/css/main.css, centered the post column at 65ch, increased body type to 18–19 px at the default root size, opened line and paragraph spacing, set a serif heading hierarchy, and restored italic emphasis. Static layout and scope checks and git diff --check passed. Headless Chrome could not start in this environment, and the local Jekyll bundle is missing.
+
+[20261216-13:17:31] - **Light theme colors updated.** In assets/css/main.css set paper to #F3E2B5 (texture veil matched), ink to #1D1813, and deep teal accent to #285C5B (was #3C6465); shifted paper-deep to #E1CE9D so panels stay visible. Dark theme unchanged. Contrast on paper: ink 13.7, accent 5.9. git diff --check passed; no local Jekyll build or browser render was run.

@@ -5,15 +5,15 @@
    ============================================================ */
 
 :root {
-  --paper: #FAF0DC;
-  --paper-deep: #E8DCC4;
-  --ink: #383229;
+  --paper: #F3E2B5;
+  --paper-deep: #E1CE9D;
+  --ink: #1D1813;
   --ink-soft: #5E5547;
   --mauve: #A3828F;
   --mauve-pale: #DDCBC9;
   --mauve-deep: #7A5966;
   --teal: #6E9693;
-  --teal-deep: #3C6465;
+  --teal-deep: #285C5B;
   --teal-wash: #C4D2CA;
 
   --px: 4px; /* one "pixel" of the pixel-art grid */
@@ -29,7 +29,7 @@
 
   /* paper texture: lit tooth and fibres (_tools/make_paper.py) */
   --texture: url("/assets/images/paper-light.png");
-  --texture-veil: rgb(250 240 220 / 0.45); /* paper laid over the texture to soften it */
+  --texture-veil: rgb(243 226 181 / 0.45); /* paper laid over the texture to soften it */
 }
 
 /* Dark mode: #383229 paper, #F2E8D5 ink; teal is lifted so it stays legible */
