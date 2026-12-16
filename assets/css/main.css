@@ -20,8 +20,8 @@
   --measure: 90ch;
   --wide: 1220px;
 
-  /* Old Standard TT ships regular 400, italic 400 and bold 700; weight 600 renders as 700, 500 as 400 */
-  --font-body: "Old Standard TT", Georgia, "Times New Roman", serif;
+  /* Prata ships one style (regular 400): headings stay at 400, bold and italic are synthesized */
+  --font-body: "Prata", Georgia, "Times New Roman", serif;
   --font-heading: var(--font-body);
   --font-post: var(--font-body);
   --font-pixel: "Pixelify Sans", "Silkscreen", monospace;
@@ -366,12 +366,12 @@ main {
 .prose strong { font-weight: 600; }
 .prose h3, .prose h4 {
   font-family: var(--font-heading);
-  font-weight: 600;
+  font-weight: 400;
   margin: 2rem 0 0.75rem;
   line-height: 1.3;
 }
 .prose h3 { font-size: 1.15em; }
-.prose h4 { font-size: 1.05em; font-style: italic; font-weight: 500; }
+.prose h4 { font-size: 1.05em; font-style: italic; font-weight: 400; }
 
 .prose hr {
   border: 0;
@@ -562,7 +562,12 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
   outline-offset: -1px;
 }
 .pubs > li p { display: inline; margin: 0; }
-.pubs .pub-title { color: var(--teal-deep); }
+.pubs .pub-title {
+  color: var(--teal-deep);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
 .pubs strong {
   color: var(--ink);
   font-weight: 600;
@@ -642,7 +647,7 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
 .post-title {
   margin: 0;
   font-family: var(--font-heading);
-  font-weight: 700;
+  font-weight: 400;
   font-size: clamp(2rem, 1.5rem + 2.5vw, 3rem);
   line-height: 1.1;
   text-wrap: balance;
@@ -660,7 +665,7 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
 .post-body > h1:first-child { display: none; } /* title is already in the header */
 .post-body h1, .post-body h2, .post-body h3, .post-body h4 {
   font-family: var(--font-heading);
-  font-weight: 700;
+  font-weight: 400;
   font-style: normal;
   line-height: 1.25;
   color: var(--ink);
