@@ -32,12 +32,12 @@
   --texture-veil: rgb(243 226 181 / 0.45); /* paper laid over the texture to soften it */
 }
 
-/* Dark mode: #383229 paper, #F2E8D5 ink; teal is lifted so it stays legible */
+/* Dark mode: light paper and ink swapped (#1D1813 paper, #F3E2B5 ink); teal is lifted so it stays legible */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #383229;
-  --paper-deep: #453E34;
-  --ink: #F2E8D5;
+  --paper: #1D1813;
+  --paper-deep: #2A241E;
+  --ink: #F3E2B5;
   --ink-soft: #D9CEB9;
   --mauve: #B795A2;
   --mauve-pale: #4A3036;
@@ -46,7 +46,7 @@
   --teal-deep: #A9CBC6;
   --teal-wash: #2F4847;
   --texture: url("/assets/images/paper-dark.png");
-  --texture-veil: rgb(56 50 41 / 0.45);
+  --texture-veil: rgb(29 24 19 / 0.45);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
