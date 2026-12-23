@@ -1,6 +1,7 @@
 # Site settings
 title: "Willmer R. Quiñones R."
 short_title: "W.R.Q.R."
+tab_title: "WRQR" # browser tab only; share cards keep the full title
 description: "Personal academic page of Willmer R. Quiñones R. — AI researcher, postdoctoral fellow at UNIST LAIT."
 url: "https://wrafell.github.io"
 baseurl: ""
