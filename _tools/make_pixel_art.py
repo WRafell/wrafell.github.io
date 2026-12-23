@@ -5,6 +5,7 @@ Run from the repo root:
 Requires Pillow and NumPy. Outputs go to assets/images/.
 """
 
+import colorsys
 from io import BytesIO
 from pathlib import Path
 
@@ -19,6 +20,18 @@ TEAL = (110, 150, 147)        # dusty teal
 TEAL_DEEP = (60, 100, 101)    # cyanotype ground
 MIST = (196, 210, 202)        # pale teal wash
 INK = (75, 37, 51)            # muted burgundy
+
+
+def tint(color, hue_of):
+    """color at its own lightness, with the hue and saturation of hue_of."""
+    light = colorsys.rgb_to_hls(*(v / 255 for v in color))[1]
+    hue, _, sat = colorsys.rgb_to_hls(*(v / 255 for v in hue_of))
+    return tuple(round(v * 255) for v in colorsys.hls_to_rgb(hue, light, sat))
+
+
+# Print tones, dark to light
+CYANOTYPE = [TEAL_DEEP, TEAL, MIST, PAPER]
+BRICK = [tint(c, (107, 65, 63)) for c in CYANOTYPE[:3]] + [PAPER]  # hue of #6B413F, muted cranberry brick
 
 BAYER4 = np.array(
     [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
@@ -61,14 +74,14 @@ def crop_square(img, box):
     return img.crop((x, y, x + side, y + side))
 
 
-def portrait(src, name, box=None, gamma=1.0, size=96):
+def portrait(src, name, box=None, gamma=1.0, size=96, tones=CYANOTYPE):
     img = ImageOps.exif_transpose(Image.open(src)).convert("L")
     if box:
         img = crop_square(img, box)
     img = ImageOps.fit(img, (size, size), Image.LANCZOS)
     img = ImageOps.autocontrast(img, cutoff=1)
     gray = (np.asarray(img, dtype=float) / 255.0) ** gamma  # <1 lifts the shadows
-    rgb = dither(gray, [TEAL_DEEP, TEAL, MIST, PAPER])
+    rgb = dither(gray, tones)
     mask = ragged_edge_mask(size, size, np.random.default_rng(7), depth=2)
     rgba = np.dstack([rgb, np.where(mask, 255, 0).astype(np.uint8)])
     Image.fromarray(rgba, "RGBA").save(OUT / name, optimize=True)
@@ -211,7 +224,7 @@ if __name__ == "__main__":
     # back of the flip print; the source photo may be absent (it is not needed by the site)
     if (OUT / "self-portrait.jpeg").exists():
         box = (0.02, 0.02, 0.96)
-        portrait(OUT / "self-portrait.jpeg", "portrait-self-pixel.png", box=box, gamma=1.05)
+        portrait(OUT / "self-portrait.jpeg", "portrait-self-pixel.png", box=box, gamma=1.05, tones=BRICK)
         photo_print(OUT / "self-portrait.jpeg", "portrait-self-photo.webp", box=box)
     fern_print()
     glyph_print(1, "will.png")
