@@ -5,7 +5,7 @@
    ============================================================ */
 
 :root {
-  --paper: #F3E2B5;
+  --paper: #CBB997;
   --paper-deep: #E1CE9D;
   --ink: #1D1813;
   --ink-soft: #5E5547;
@@ -27,10 +27,6 @@
   --font-pixel: "Pixelify Sans", "Silkscreen", monospace;
   --font-label: "Silkscreen", "Pixelify Sans", monospace;
   --font-mono: "Kode Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-
-  /* paper texture: lit tooth and fibres (_tools/make_paper.py) */
-  --texture: url("/assets/images/paper-light.png");
-  --texture-veil: rgb(243 226 181 / 0.45); /* paper laid over the texture to soften it */
 }
 
 /* Dark mode: light paper and ink swapped (#1D1813 paper, #F3E2B5 ink); teal is lifted so it stays legible */
@@ -46,8 +42,6 @@
   --teal: #7FA8A4;
   --teal-deep: #A9CBC6;
   --teal-wash: #2F4847;
-  --texture: url("/assets/images/paper-dark.png");
-  --texture-veil: rgb(29 24 19 / 0.45);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -60,12 +54,23 @@ html {
 body {
   margin: 0;
   background-color: var(--paper);
-  background-image: linear-gradient(var(--texture-veil), var(--texture-veil)), var(--texture);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 1.0625rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+/* paper grain: fractal noise laid over the whole page in soft-light */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.37;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='2 0 0 0 -0.5 2 0 0 0 -0.5 2 0 0 0 -0.5 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 ::selection { background: var(--teal-wash); color: var(--ink); }
