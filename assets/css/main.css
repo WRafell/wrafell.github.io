@@ -584,10 +584,10 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
 
 /* ---------- writing index ---------- */
 
-.writing { max-width: 60rem; font-family: var(--font-post); font-size: 1.0625rem; }
+.writing { max-width: 60rem; font-family: var(--font-post); font-size: clamp(1.125rem, 1.0625rem + 0.25vw, 1.25rem); } /* same scale as .about-body */
 .writing-header { padding: 0.5rem 0 0.5rem; }
 .writing .page-title { font-size: 1.75rem; }
-.writing .lede { max-width: none; font-style: normal; font-size: 1.125rem; margin-top: 0.75rem; }
+.writing .lede { max-width: none; font-style: normal; font-size: 1.06em; margin-top: 0.75rem; }
 
 .page-title {
   margin: 0;
@@ -616,7 +616,7 @@ mjx-container:not([display="true"]) mjx-assistive-mml { max-width: 100%; }
   color: var(--teal-deep);
 }
 .post-link {
-  font-size: 1.125rem;
+  font-size: 1.06em;
   line-height: 1.4;
   font-weight: 500;
   color: var(--ink);
