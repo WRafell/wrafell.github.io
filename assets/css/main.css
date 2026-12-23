@@ -194,6 +194,39 @@ h2.label,
   color: var(--mauve);
 }
 
+/* bear on the front, the real portrait on the back; a click flips the print */
+.portrait-flip {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 900px;
+  -webkit-tap-highlight-color: transparent;
+}
+.portrait-flip:focus-visible { outline: 2px solid var(--teal-deep); outline-offset: 4px; }
+.portrait-flip img {
+  pointer-events: none; /* hover is tracked on the flat button, not the turning faces */
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: rotateY(0deg);
+  transition: transform 0.6s steps(12);
+}
+.portrait-flip .portrait-self { position: absolute; inset: 0; transform: rotateY(-180deg); }
+.portrait-flip[aria-pressed="true"] img { transform: rotateY(180deg); }
+.portrait-flip[aria-pressed="true"] .portrait-self { transform: rotateY(0deg); }
+
+/* the original photo, developed over the pixel portrait (data-photo set in about.html) */
+.portrait-flip .portrait-photo {
+  image-rendering: auto;
+  opacity: 0;
+  transition: transform 0.6s steps(12), opacity 0s 0.6s;
+}
+.portrait-flip[aria-pressed="true"] .portrait-photo { transition: transform 0.6s steps(12), opacity 0.4s steps(5); }
+.portrait-flip[aria-pressed="true"][data-photo] .portrait-photo { opacity: 1; }
+
 /* ---------- header / footer ---------- */
 
 .site-header,

@@ -5,10 +5,11 @@ Run from the repo root:
 Requires Pillow and NumPy. Outputs go to assets/images/.
 """
 
+from io import BytesIO
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageEnhance, ImageOps
+from PIL import Image, ImageCms, ImageEnhance, ImageOps
 
 OUT = Path("assets/images")
 
@@ -54,15 +55,41 @@ def ragged_edge_mask(h, w, rng, depth=3):
     return mask
 
 
-def portrait(src, size=96):
-    img = Image.open(src).convert("L")
+def crop_square(img, box):
+    """box: (left, top, side) of the square, as fractions of the image width."""
+    x, y, side = (round(v * img.width) for v in box)
+    return img.crop((x, y, x + side, y + side))
+
+
+def portrait(src, name, box=None, gamma=1.0, size=96):
+    img = ImageOps.exif_transpose(Image.open(src)).convert("L")
+    if box:
+        img = crop_square(img, box)
     img = ImageOps.fit(img, (size, size), Image.LANCZOS)
     img = ImageOps.autocontrast(img, cutoff=1)
-    gray = (np.asarray(img, dtype=float) / 255.0) ** 0.6  # lift the dark fur
+    gray = (np.asarray(img, dtype=float) / 255.0) ** gamma  # <1 lifts the shadows
     rgb = dither(gray, [TEAL_DEEP, TEAL, MIST, PAPER])
     mask = ragged_edge_mask(size, size, np.random.default_rng(7), depth=2)
     rgba = np.dstack([rgb, np.where(mask, 255, 0).astype(np.uint8)])
-    Image.fromarray(rgba, "RGBA").save(OUT / "portrait-pixel.png", optimize=True)
+    Image.fromarray(rgba, "RGBA").save(OUT / name, optimize=True)
+
+
+def photo_print(src, name, box, size=96, scale=7):
+    """The untouched colour photo, cropped and edged to register with portrait()."""
+    img = Image.open(src)
+    icc = img.info.get("icc_profile")
+    img = ImageOps.exif_transpose(img).convert("RGB")
+    if icc:  # phone photos are Display P3
+        profile = ImageCms.ImageCmsProfile(BytesIO(icc))
+        img = ImageCms.profileToProfile(img, profile, ImageCms.createProfile("sRGB"))
+    full = size * scale
+    img = crop_square(img, box).resize((full, full), Image.LANCZOS)
+    mask = ragged_edge_mask(size, size, np.random.default_rng(7), depth=2)
+    alpha = Image.fromarray(np.where(mask, 255, 0).astype(np.uint8))
+    out = Image.new("RGBA", img.size)  # fresh image: carries no camera metadata
+    out.paste(img)
+    out.putalpha(alpha.resize(img.size, Image.NEAREST))
+    out.save(OUT / name, quality=85, method=6)
 
 
 def barnsley(n=14000, seed=3):
@@ -180,7 +207,12 @@ def share_image(name="og-image.png", w=1200, h=630, scale=21):
 
 
 if __name__ == "__main__":
-    portrait(OUT / "profile-photo.jpg")
+    portrait(OUT / "profile-photo.jpg", "portrait-pixel.png", gamma=0.6)
+    # back of the flip print; the source photo may be absent (it is not needed by the site)
+    if (OUT / "self-portrait.jpeg").exists():
+        box = (0.02, 0.02, 0.96)
+        portrait(OUT / "self-portrait.jpeg", "portrait-self-pixel.png", box=box, gamma=1.05)
+        photo_print(OUT / "self-portrait.jpeg", "portrait-self-photo.webp", box=box)
     fern_print()
     glyph_print(1, "will.png")
     glyph_print(2, "favicon.png")

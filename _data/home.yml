@@ -1,7 +1,7 @@
 en:
   role: Postdoctoral Research Associate
-  portrait_alt: Pixel-dithered cyanotype portrait
-  portrait_caption: "fig. 1 — portrait, 96×96"
+  portrait_alt: Pixel-dithered cyanotype of a bear in a cap, which flips to a portrait of Willmer when pressed
+  portrait_caption: "fig. 1 — portrait. Click it?"
   fern_alt: Pixel cyanotype photogram of a Barnsley fern
   fern_caption: "fig. 2 — Barnsley fern, IFS"
   latest: Latest writing
@@ -12,8 +12,8 @@ en:
   meadow_key: "fig. 3 — a meadow of papers. Each flower is a publication, planted in its year: six petals for a journal, five for a conference, a closed bud for a preprint. An ink heart marks first authorship. The roots below are the years of training it grew from."
 es:
   role: Investigador posdoctoral
-  portrait_alt: Retrato en cianotipo pixelado
-  portrait_caption: "fig. 1 — retrato, 96×96"
+  portrait_alt: Cianotipo pixelado de un oso con gorra, que gira y muestra un retrato de Willmer al pulsarlo
+  portrait_caption: "fig. 1 — retrato. ¿Un clic?"
   fern_alt: Fotograma en cianotipo pixelado de un helecho de Barnsley
   fern_caption: "fig. 2 — helecho de Barnsley, IFS"
   latest: Últimos escritos (en inglés)

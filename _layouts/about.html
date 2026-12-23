@@ -11,9 +11,29 @@ body_class: is-about
       </nav>
 <section class="hero">
   <figure class="print portrait">
-    <img src="{{ '/assets/images/portrait-pixel.png' | relative_url }}" alt="{{ home.portrait_alt }}" width="96" height="96">
+    <button class="portrait-flip" type="button" aria-label="{{ home.portrait_alt }}" aria-pressed="false">
+      <img src="{{ '/assets/images/portrait-pixel.png' | relative_url }}" alt="" width="96" height="96">
+      <img class="portrait-self" src="{{ '/assets/images/portrait-self-pixel.png' | relative_url }}" alt="" width="96" height="96">
+      <img class="portrait-self portrait-photo" src="{{ '/assets/images/portrait-self-photo.webp' | relative_url }}" alt="" width="96" height="96">
+    </button>
     <figcaption>{{ home.portrait_caption }}</figcaption>
   </figure>
+  <script>
+    // Click flips the print; the portrait then develops into the photo while the pointer stays.
+    (function () {
+      var print = document.querySelector('.portrait-flip'), timer;
+      function photo(on) { clearTimeout(timer); print.toggleAttribute('data-photo', on); }
+      function flipped() { return print.getAttribute('aria-pressed') === 'true'; }
+      print.addEventListener('click', function () {
+        print.setAttribute('aria-pressed', !flipped());
+        clearTimeout(timer);
+        if (flipped()) timer = setTimeout(photo, 850, true); // 0.6s flip + a beat
+        else photo(false);
+      });
+      print.addEventListener('mouseenter', function () { if (flipped()) photo(true); });
+      print.addEventListener('mouseleave', function () { photo(false); });
+    })();
+  </script>
 
   <div class="hero-text">
     <p class="kicker">{{ home.role }} &middot; {{ site.author.affiliation }}</p>
