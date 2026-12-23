@@ -33,3 +33,6 @@ local/
 docs/
 .claude
 CLAUDE.md
+
+# Full-size source photo; the site only uses the generated copies
+assets/images/self-portrait.jpeg
